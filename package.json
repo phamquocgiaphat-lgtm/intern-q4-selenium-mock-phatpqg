@@ -1,0 +1,60 @@
+{
+  "name": "the-internet-automation",
+  "version": "1.0.0",
+  "description": "Selenium WebDriver + TypeScript test automation framework for the-internet.herokuapp.com, modeled after automation-ts-core.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "main": "tsx src/index.ts",
+    "build": "tsc",
+    "lint": "eslint .",
+    "fix": "eslint . --fix && prettier --write .",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "npm test -- --watch",
+    "test:coverage": "npm test -- --coverage",
+    "allure:generate": "node -e \"const fs=require('node:fs'),{execSync}=require('node:child_process');const d=fs.readFileSync('.allure-memory','utf8').trim();execSync('npx allure generate '+d+'/1_result --clean -o '+d+'/2_report_serve',{stdio:'inherit'});\"",
+    "allure:run": "npm test && npm run allure:generate"
+  },
+  "keywords": [
+    "selenium",
+    "typescript",
+    "automation",
+    "jest",
+    "allure",
+    "page-object-model"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "pino": "^10.3.1",
+    "selenium-webdriver": "^4.44.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@jest/globals": "^30.4.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.8.0",
+    "@types/pino": "^7.0.5",
+    "@types/selenium-webdriver": "^4.35.5",
+    "@typescript-eslint/eslint-plugin": "^8.59.3",
+    "@typescript-eslint/parser": "^8.59.3",
+    "allure-commandline": "^2.42.1",
+    "allure-jest": "^3.10.0",
+    "allure-js-commons": "^3.10.0",
+    "eslint": "^10.4.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import-x": "^4.16.2",
+    "eslint-plugin-jsdoc": "^62.9.0",
+    "eslint-plugin-n": "^18.0.1",
+    "eslint-plugin-perfectionist": "^5.9.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^17.6.0",
+    "jest": "^30.4.2",
+    "pino-pretty": "^13.1.3",
+    "prettier": "^3.8.3",
+    "ts-jest": "^29.4.9",
+    "tsx": "^4.22.2",
+    "typescript": "^6.0.3"
+  }
+}

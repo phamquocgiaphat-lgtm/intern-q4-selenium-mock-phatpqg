@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+coverage/
+reports/
+.allure-memory
+.env
+*.log
+.DS_Store
+Thumbs.db
